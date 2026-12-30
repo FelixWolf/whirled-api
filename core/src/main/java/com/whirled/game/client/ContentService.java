@@ -7,6 +7,7 @@ package com.whirled.game.client;
 
 import com.threerings.presents.client.Client;
 import com.threerings.presents.client.InvocationService;
+import com.threerings.presents.data.ClientObject;
 
 import com.whirled.game.data.WhirledPlayerObject;
 import com.whirled.game.data.GameContentOwnership;
@@ -14,7 +15,7 @@ import com.whirled.game.data.GameContentOwnership;
 /**
  * Handles content-related game services.
  */
-public interface ContentService extends InvocationService
+public interface ContentService extends InvocationService<ClientObject>
 {
     /**
      * Requests to purchase the specified item pack on behalf of the specified player. If the

@@ -113,10 +113,8 @@ public class GameObjectImpl
             (obj instanceof PropertyChangedListener) ||
             (obj instanceof StateChangedListener)) {
 
-            // silently ignore requests to listen twice
-            if (!_listeners.contains(obj)) {
-                _listeners.add(obj);
-            }
+            // the list ignores requests to listen twice
+            _listeners.add(obj);
         }
     }
 
@@ -521,5 +519,5 @@ public class GameObjectImpl
     protected HashMap<String, Object> _props;
 
     protected ObserverList<Object> _listeners =
-        new ObserverList<Object>(ObserverList.SAFE_IN_ORDER_NOTIFY);
+        ObserverList.newSafeInOrder();
 }

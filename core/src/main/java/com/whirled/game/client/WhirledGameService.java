@@ -5,13 +5,14 @@ package com.whirled.game.client;
 
 import com.threerings.presents.client.Client;
 import com.threerings.presents.client.InvocationService;
+import com.threerings.presents.data.ClientObject;
 
 import com.whirled.game.WhirledGame;
 
 /**
  * Provides services for whirled games.
  */
-public interface WhirledGameService extends InvocationService
+public interface WhirledGameService extends InvocationService<ClientObject>
 {
     /**
      * Request to end the turn, possibly futzing the next turn holder unless -1 is specified for

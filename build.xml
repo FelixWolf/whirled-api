@@ -68,7 +68,7 @@
     <mkdir dir="${classes.dir}"/>
     <copy todir="${classes.dir}"><fileset dir="core/src/main/resources" includes="**" erroronmissingdir="false"/></copy>
     <javac srcdir="${src.dir}" destdir="${classes.dir}" includeAntRuntime="false"
-           debug="on" optimize="${build.optimize}" deprecation="on" source="1.5" target="1.5">
+           debug="on" optimize="${build.optimize}" deprecation="on" source="1.8" target="1.8">
       <classpath refid="compile.classpath"/>
       <compilerarg value="-Xlint"/>
       <compilerarg value="-Xlint:-serial"/>
@@ -81,7 +81,7 @@
     <mkdir dir="${tclasses.dir}"/>
     <copy todir="${tclasses.dir}"><fileset dir="core/src/test/resources" includes="**" erroronmissingdir="false"/></copy>
     <javac srcdir="${tsrc.dir}" destdir="${tclasses.dir}" includeAntRuntime="false"
-           debug="on" optimize="${build.optimize}" source="1.5" target="1.5"
+           debug="on" optimize="${build.optimize}" source="1.8" target="1.8"
            encoding="utf-8" classpathref="test.classpath">
       <compilerarg value="-Xlint"/>
       <compilerarg value="-Xlint:-serial"/>
@@ -269,7 +269,7 @@
     <!-- make sure the dobject class files are all compiled -->
     <javac srcdir="${src.dir}" destdir="${classes.dir}" includeAntRuntime="false"
            debug="on" optimize="${build.optimize}" deprecation="on"
-           source="1.5" target="1.5" classpathref="compile.classpath">
+           source="1.8" target="1.8" classpathref="compile.classpath">
       <include name="**/*Object.java"/>
     </javac>
     <!-- now generate the associated files -->
@@ -283,7 +283,7 @@
     <!-- make sure the service class files are all compiled -->
     <javac srcdir="${src.dir}" destdir="${classes.dir}" includeAntRuntime="false"
            debug="on" optimize="${build.optimize}" deprecation="on"
-           source="1.5" target="1.5">
+           source="1.8" target="1.8">
       <classpath refid="compile.classpath"/>
       <include name="**/*Service.java"/>
     </javac>

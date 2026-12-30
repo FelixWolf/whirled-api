@@ -9,6 +9,7 @@ import javax.annotation.Generated;
 
 import com.threerings.presents.client.Client;
 import com.threerings.presents.client.InvocationService;
+import com.threerings.presents.data.ClientObject;
 import com.threerings.presents.data.InvocationMarshaller;
 import com.whirled.game.client.WhirledGameService;
 
@@ -21,7 +22,7 @@ import com.whirled.game.client.WhirledGameService;
  */
 @Generated(value={"com.threerings.presents.tools.GenServiceTask"},
            comments="Derived from WhirledGameService.java.")
-public class WhirledGameMarshaller extends InvocationMarshaller
+public class WhirledGameMarshaller extends InvocationMarshaller<ClientObject>
     implements WhirledGameService
 {
     /** The method id used to dispatch {@link #addToCollection} requests. */

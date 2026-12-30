@@ -9,6 +9,7 @@ import javax.annotation.Generated;
 
 import com.threerings.presents.client.Client;
 import com.threerings.presents.client.InvocationService;
+import com.threerings.presents.data.ClientObject;
 import com.threerings.presents.data.InvocationMarshaller;
 import com.whirled.game.client.PropertySpaceService;
 
@@ -21,7 +22,7 @@ import com.whirled.game.client.PropertySpaceService;
  */
 @Generated(value={"com.threerings.presents.tools.GenServiceTask"},
            comments="Derived from PropertySpaceService.java.")
-public class PropertySpaceMarshaller extends InvocationMarshaller
+public class PropertySpaceMarshaller extends InvocationMarshaller<ClientObject>
     implements PropertySpaceService
 {
     /** The method id used to dispatch {@link #setProperty} requests. */

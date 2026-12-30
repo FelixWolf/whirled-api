@@ -21,6 +21,7 @@ public class PropertySetEvent extends NamedEvent
     /** Suitable for unserialization. */
     public PropertySetEvent ()
     {
+        super(0, null);
     }
 
     /**

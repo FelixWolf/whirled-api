@@ -9,6 +9,7 @@ import javax.annotation.Generated;
 
 import com.threerings.presents.client.Client;
 import com.threerings.presents.client.InvocationService;
+import com.threerings.presents.data.ClientObject;
 import com.threerings.presents.data.InvocationMarshaller;
 import com.whirled.game.client.ContentService;
 
@@ -21,7 +22,7 @@ import com.whirled.game.client.ContentService;
  */
 @Generated(value={"com.threerings.presents.tools.GenServiceTask"},
            comments="Derived from ContentService.java.")
-public class ContentMarshaller extends InvocationMarshaller
+public class ContentMarshaller extends InvocationMarshaller<ClientObject>
     implements ContentService
 {
     /** The method id used to dispatch {@link #consumeItemPack} requests. */

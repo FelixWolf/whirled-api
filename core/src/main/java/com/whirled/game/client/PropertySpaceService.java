@@ -5,6 +5,7 @@ package com.whirled.game.client;
 
 import com.threerings.presents.client.Client;
 import com.threerings.presents.client.InvocationService;
+import com.threerings.presents.data.ClientObject;
 import com.whirled.game.data.PropertySpaceObject;
 
 /**
@@ -12,7 +13,7 @@ import com.whirled.game.data.PropertySpaceObject;
  * an instance of {@link PropertySpaceObject}.
  */
 public interface PropertySpaceService
-    extends InvocationService
+    extends InvocationService<ClientObject>
 {
     /**
      * Sets a property on the target object.

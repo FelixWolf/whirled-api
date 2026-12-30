@@ -5,13 +5,14 @@ package com.whirled.game.client;
 
 import com.threerings.presents.client.Client;
 import com.threerings.presents.client.InvocationService;
+import com.threerings.presents.data.ClientObject;
 
 /**
  * Describes the functionality available to game clients for sending messages. Each message service 
  * is associated with a specific audience.
  */
 public interface WhirledGameMessageService
-    extends InvocationService
+    extends InvocationService<ClientObject>
 {
     /**
      * Requests to send a message to the entire audience. 

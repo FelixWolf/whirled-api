@@ -9,6 +9,7 @@ import javax.annotation.Generated;
 
 import com.threerings.presents.client.Client;
 import com.threerings.presents.client.InvocationService;
+import com.threerings.presents.data.ClientObject;
 import com.threerings.presents.data.InvocationMarshaller;
 import com.whirled.game.client.PrizeService;
 
@@ -21,7 +22,7 @@ import com.whirled.game.client.PrizeService;
  */
 @Generated(value={"com.threerings.presents.tools.GenServiceTask"},
            comments="Derived from PrizeService.java.")
-public class PrizeMarshaller extends InvocationMarshaller
+public class PrizeMarshaller extends InvocationMarshaller<ClientObject>
     implements PrizeService
 {
     /** The method id used to dispatch {@link #awardPrize} requests. */

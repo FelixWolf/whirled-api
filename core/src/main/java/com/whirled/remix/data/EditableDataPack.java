@@ -303,5 +303,5 @@ public class EditableDataPack extends DataPack
 
     /** Hold change listeners. */
     protected ObserverList<ChangeListener> _listeners =
-        new ObserverList<ChangeListener>(ObserverList.FAST_UNSAFE_NOTIFY);
+        ObserverList.newFastUnsafe();
 }
