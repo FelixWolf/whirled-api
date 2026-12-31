@@ -151,6 +151,16 @@ public abstract class WhirledGameManager extends GameManager
     }
 */
 
+    @Override // from PlaceManager
+    protected boolean allowManagerCall (String method)
+    {
+        // these are called by WhirledGameController, ThaneGameController and BaseGameAgent; the
+        // agent methods check their caller themselves
+        return "occupantInRoom".equals(method) || "agentReady".equals(method) ||
+            "agentFailed".equals(method) || "agentTrace".equals(method) ||
+            super.allowManagerCall(method);
+    }
+
     @Override
     protected AccessController getAccessController ()
     {
@@ -517,6 +527,9 @@ public abstract class WhirledGameManager extends GameManager
      */
     public void agentReady (ClientObject caller)
     {
+        if (!checkAgentCall(caller, "agentReady")) {
+            return;
+        }
         log.info("Agent ready", "game", where(), "caller", caller);
         _gameAgentReady = true;
         _gameObj.setAgentState(WhirledGameObject.AGENT_READY);
@@ -532,6 +545,9 @@ public abstract class WhirledGameManager extends GameManager
      */
     public void agentFailed (ClientObject caller)
     {
+        if (!checkAgentCall(caller, "agentFailed")) {
+            return;
+        }
         log.info("Agent failed", "game", where(), "caller", caller);
 
         _gameObj.setAgentState(WhirledGameObject.AGENT_FAILED);
@@ -545,7 +561,8 @@ public abstract class WhirledGameManager extends GameManager
      */
     public void agentTrace (ClientObject caller, String[] trace)
     {
-        // do nothing, subclasses may implement something interesting here
+        // do nothing, subclasses may implement something interesting here; they should use
+        // checkAgentCall() as any client can call this
     }
 
     @Override // from GameManager
@@ -634,6 +651,20 @@ public abstract class WhirledGameManager extends GameManager
         if (!isAgent(caller)) {
             throw new InvocationException(InvocationCodes.ACCESS_DENIED);
         }
+    }
+
+    /**
+     * Checks that a manager call that is reserved for our agent was really made by it, and logs a
+     * warning if it wasn't.
+     */
+    protected boolean checkAgentCall (ClientObject caller, String method)
+    {
+        if (caller != null && isAgent(caller)) {
+            return true;
+        }
+        log.warning("Rejecting agent call from non-agent", "game", where(), "method", method,
+                    "caller", (caller == null) ? null : caller.who());
+        return false;
     }
 
     /**
